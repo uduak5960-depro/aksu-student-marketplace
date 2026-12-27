@@ -85,4 +85,154 @@ button{font-family:inherit}
 </style>
 </head>
 <body>
-    
+       
+<!-- HEADER -->
+<header class="header">
+<div class="logo-box">
+<svg viewBox="0 0 48 48" fill="none"><rect x="2" y="18" width="18" height="14" rx="3" fill="#ffffff"/><path d="M20 20 L38 10 L38 34 L20 30 Z" fill="#ffffff"/><path d="M38 10 L44 7 L44 37 L38 34 Z" fill="#fde68a"/><rect x="8" y="34" width="3" height="6" rx="1" fill="#ffffff"/><circle cx="36" cy="38" r="2.5" fill="#16a34a"/><path d="M6 24 L12 24" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/><path d="M14 12 L20 16 M14 36 L20 32" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg>
+</div>
+<div>
+<div class="site-name"><span class="a">AKSU</span> <span class="b">STUDENT</span> <span class="c">MARKETPLACE</span></div>
+<div class="site-sub">IKOT AKPADEN • OBIO AKPA</div>
+</div>
+<div class="header-right">
+<a class="publish-btn" target="_blank" href="https://wa.me/2347019676573?text=Hello%2C%20I%20want%20to%20publish%20my%20business%20on%20AKSU%20STUDENT%20MARKETPLACE">
+<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.2 1.1-1.7 1.1-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6-.3.3c-.1.1-.2.2-.1.4.1.2.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .6-.2 1.1z"/></svg>
+Publish Yours
+</a>
+</div>
+</header>
+
+<!-- HERO - 10 DIFFERENT IMAGES, DEEPER BLUE, NO COUNT -->
+<div class="hero" id="hero">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80" class="active" alt="Food business">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80" alt="Lodge apartment">
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80" alt="Fashion store">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200&q=80" alt="Gadgets and phones">
+<img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80" alt="Beauty salon">
+<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=80" alt="Barbing salon">
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80" alt="Online payment business">
+<img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80" alt="Restaurant food">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&q=80" alt="Shopping fashion marketing">
+<img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&q=80" alt="Business handshake marketing">
+<div class="hero-overlay"><h1>Everything You<br>Need on Campus</h1><p>Lodges, Food, Fashion, Gadgets and more. Chat vendor directly on WhatsApp.</p></div>
+<div class="hero-dots" id="heroDots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<!-- CATEGORIES INSIDE BLUE DIV -->
+<div class="cat-section">
+<div class="cat-title">Browse Categories</div>
+<div class="cat-grid" id="catGrid"></div>
+<div class="cat-bottom" id="catBottom"></div>
+</div>
+
+<!-- SEARCH + CAMPUS DROPDOWN - ONLY ONE CAMPUS DROPDOWN -->
+<div class="search-wrap">
+<input id="searchInput" placeholder="Search business... e.g Food, Lodge, Barbing" oninput="applyFilter()">
+<div class="campus-dropdown">
+<button class="campus-btn" id="campusBtn" onclick="toggleCampus(event)"> <span id="campusLabel">All Campus</span> <b>▾</b></button>
+<div class="campus-list" id="campusList">
+<div class="active" onclick="pickCampus('','All Campus',this)">All Campus</div>
+<div onclick="pickCampus('Ikot Akpaden','Ikot Akpaden',this)">Ikot Akpaden</div>
+<div onclick="pickCampus('Obio Akpa','Obio Akpa',this)">Obio Akpa</div>
+</div>
+</div>
+</div>
+
+<!-- MAIN - ALL BUSINESSES, ONE PER ROW -->
+<main class="main">
+<div class="section-title">All Businesses <span id="countLabel">0 businesses</span></div>
+<div class="grid" id="grid"><div class="empty">Loading businesses...<br>Please wait</div></div>
+</main>
+
+<footer class="footer">
+<div><b>AKSU STUDENT MARKETPLACE</b> • Ikot Akpaden • Obio Akpa</div>
+<div>© 2026 AKSU STUDENT MARKETPLACE. All rights reserved. Created by <b>The Progress Tech</b></div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDI_rK15t5o7jYTRof7-KUaUoSlaXzSYqw",
+  authDomain: "aksu-student-marketplace.firebaseapp.com",
+  projectId: "aksu-student-marketplace",
+  storageBucket: "aksu-student-marketplace.firebasestorage.app",
+  messagingSenderId: "704431466505",
+  appId: "1:704431466505:web:eb5fadbae10326107270d8",
+  measurementId: "G-GQCL7F1GYD"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// CATEGORIES - 15 UP + 3 DOWN
+const TOP_CATS = ["Lodges","Food","Hairstylist","Barbing","Beauty","Fashion","Gadgets","Provisions","Print Shop","Laundry","Transport","Bakery","Services","Church","Tuition"];
+const BOTTOM_CATS = ["Data","Gas","Gym"];
+let allBiz = [];
+let activeCat = "";
+let campusValue = "";
+function toggleCampus(e){ e.stopPropagation(); document.getElementById('campusList').classList.toggle('show'); }
+function pickCampus(val,label,el){
+  campusValue = val;
+  document.getElementById('campusLabel').textContent = label;
+  document.querySelectorAll('#campusList div').forEach(d=>d.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('campusList').classList.remove('show');
+  applyFilter();
+}
+document.addEventListener('click', function(){ var l=document.getElementById('campusList'); if(l) l.classList.remove('show'); });
+function renderCats(){
+  document.getElementById('catGrid').innerHTML = '<div class="cat all '+(activeCat===""?'active':'')+'" onclick="setCat(\'\')">All</div>' + TOP_CATS.map(c=>'<div class="cat '+(activeCat===c?'active':'')+'" onclick="setCat(\''+c+'\')">'+c+'</div>').join('');
+  document.getElementById('catBottom').innerHTML = BOTTOM_CATS.map((c,i)=>'<div class="cat '+(i===1?'mid ':'')+(activeCat===c?'active':'')+'" onclick="setCat(\''+c+'\')">'+c+'</div>').join('');
+}
+function setCat(c){ activeCat=c; renderCats(); applyFilter(); }
+renderCats();
+
+// HERO - 10 IMAGES, CHANGE EVERY 4 SECONDS
+let hi=0; const imgs=document.querySelectorAll('#hero img'); const dots=document.querySelectorAll('#heroDots i');
+setInterval(()=>{ imgs[hi].classList.remove('active'); dots[hi].classList.remove('on'); hi=(hi+1)%imgs.length; imgs[hi].classList.add('active'); dots[hi].classList.add('on'); },4000);
+
+// LOAD FROM FIREBASE - VERIFIED FIRST
+db.collection('businesses').onSnapshot(snap=>{
+  allBiz=[]; snap.forEach(d=>{ allBiz.push({id:d.id, ...d.data()}); });
+  // Verified always comes up first, then others
+  allBiz.sort((a,b)=>{ const av=a.verified?1:0; const bv=b.verified?1:0; return bv-av; });
+  applyFilter();
+}, err=>{ document.getElementById('grid').innerHTML='<div class="empty">Could not load. Check Firebase Rules.<br>Make businesses collection public for read.</div>'; });
+
+function applyFilter(){
+  const q=(document.getElementById('searchInput').value||'').toLowerCase();
+  const camp=campusValue;
+  let list=allBiz.filter(b=>{
+    if(activeCat && (b.category||'')!==activeCat) return false;
+    if(camp && (b.campus||'')!==camp) return false;
+    if(q && !((b.name||'').toLowerCase().includes(q) || (b.description||'').toLowerCase().includes(q) || (b.category||'').toLowerCase().includes(q) || (b.location||'').toLowerCase().includes(q))) return false;
+    return true;
+  });
+  document.getElementById('countLabel').textContent=list.length+' businesses';
+  const grid=document.getElementById('grid');
+  if(!list.length){ grid.innerHTML='<div class="empty">No business found for this search.<br>Try All or another category.</div>'; return; }
+  grid.innerHTML=list.map((b,i)=>{
+    const photo=b.photo||b.image||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=80';
+    const wa=(b.whatsapp||'').replace(/\D/g,''); const waLink=wa? 'https://wa.me/'+(wa.startsWith('234')?wa:'234'+wa.replace(/^0/,''))+'?text='+encodeURIComponent('Hello, I saw your business '+b.name+' on AKSU STUDENT MARKETPLACE') : 'https://wa.me/2347019676573';
+    const price=b.price? '₦'+Number(b.price).toLocaleString() : '';
+    return `<div class="card">
+      <div class="card-photo-wrap">
+        <img src="${photo}" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=80'">
+        <div class="card-name-overlay">${b.name||'Business'} ${b.verified?'<span class="tick">✓</span>':''}</div>
+        ${b.verified?'<div class="verified-badge">VERIFIED</div>':''}
+        <div class="cat-badge">${b.category||''}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">${b.location||''} • ${b.campus||''}</div>
+        <div class="card-desc">${b.description||''}</div>
+        ${price?`<div class="card-price">${price}</div>`:''}
+        <button class="details-btn" onclick="document.getElementById('d${i}').classList.toggle('show')">View Details ▾</button>
+        <div class="details-box" id="d${i}"><b>${b.name||''}</b><br>${b.description||'No description'}<br>Category: ${b.category||''}<br>Location: ${b.location||''}<br>Campus: ${b.campus||''}<br>${price?'Price: '+price:''}</div>
+        <a class="chat-btn" target="_blank" href="${waLink}"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.2 1.1-1.7 1.1-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6-.3.3c-.1.1-.2.2-.1.4.1.2.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .6-.2 1.1z"/></svg> Chat Now</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
