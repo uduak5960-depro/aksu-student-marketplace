@@ -82,7 +82,17 @@ button{font-family:inherit}
 .footer{background:#111827;color:#fff;text-align:center;padding:24px 14px;font-size:12px;line-height:1.7;margin-top:auto}
 .footer b{color:#fb923c}
 @media(min-width:700px){.hero{height:300px}.hero-overlay h1{font-size:40px}.card-photo-wrap{height:300px}.cat-grid{grid-template-columns:repeat(5,1fr)}}
-
+html,body{
+  overflow-x:clip !important;
+  width:100% !important;
+  max-width:100% !important;
+}
+header,.header,.topbar,.navbar{
+  position:sticky !important;
+  top:0 !important;
+  z-index:9999 !important;
+  background:#fff !important;
+}
 </style>
 </head>
 <body>
