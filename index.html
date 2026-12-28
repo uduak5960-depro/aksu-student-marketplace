@@ -86,4 +86,82 @@ button{font-family:inherit}
 </style>
 </head>
 <body>
+        
+<!-- HEADER -->
+<header class="header">
+<div class="logo-box">
+<svg viewBox="0 0 48 48" fill="none"><rect x="2" y="18" width="18" height="14" rx="3" fill="#ffffff"/><path d="M20 20 L38 10 L38 34 L20 30 Z" fill="#ffffff"/><path d="M38 10 L44 7 L44 37 L38 34 Z" fill="#fde68a"/><rect x="8" y="34" width="3" height="6" rx="1" fill="#ffffff"/><circle cx="36" cy="38" r="2.5" fill="#16a34a"/><path d="M6 24 L12 24" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/><path d="M14 12 L20 16 M14 36 L20 32" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg>
+</div>
+<div>
+<div class="site-name"><span class="a">AKSU</span> <span class="b">STUDENT</span> <span class="c">MARKETPLACE</span></div>
+<div class="site-sub">IKOT AKPADEN • OBIO AKPA</div>
+</div>
+<div class="header-right">
+<a class="publish-btn" target="_blank" href="https://wa.me/2347019676573?text=Hello%2C%20I%20want%20to%20publish%20my%20business%20on%20AKSU%20STUDENT%20MARKETPLACE">
+<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.2 1.1-1.7 1.1-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6-.3.3c-.1.1-.2.2-.1.4.1.2.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .6-.2 1.1z"/></svg>
+Publish Yours
+</a>
+</div>
+</header>
+
+<!-- HERO - 10 DIFFERENT IMAGES, DEEPER BLUE, NO COUNT -->
+<div class="hero" id="hero">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80" class="active" alt="Food business">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80" alt="Lodge apartment">
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80" alt="Fashion store">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200&q=80" alt="Gadgets and phones">
+<img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80" alt="Beauty salon">
+<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=80" alt="Barbing salon">
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80" alt="Online payment business">
+<img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80" alt="Restaurant food">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&q=80" alt="Shopping fashion marketing">
+<img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&q=80" alt="Business handshake marketing">
+<div class="hero-overlay"><h1>Everything You<br>Need on Campus</h1><p>Lodges, Food, Fashion, Gadgets and more. Chat vendor directly on WhatsApp.</p></div>
+<div class="hero-dots" id="heroDots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<!-- CATEGORIES INSIDE BLUE DIV -->
+<div class="cat-section">
+<div class="cat-title">Browse Categories</div>
+<div class="cat-grid" id="catGrid"></div>
+<div class="cat-bottom" id="catBottom"></div>
+</div>
+
+<!-- SEARCH + CAMPUS DROPDOWN - ONLY ONE CAMPUS DROPDOWN -->
+<div class="search-wrap">
+<input id="searchInput" placeholder="Search business... e.g Food, Lodge, Barbing" oninput="applyFilter()">
+<div class="campus-dropdown">
+<button class="campus-btn" id="campusBtn" onclick="toggleCampus(event)"> <span id="campusLabel">All Campus</span> <b>▾</b></button>
+<div class="campus-list" id="campusList">
+<div class="active" onclick="pickCampus('','All Campus',this)">All Campus</div>
+<div onclick="pickCampus('Ikot Akpaden','Ikot Akpaden',this)">Ikot Akpaden</div>
+<div onclick="pickCampus('Obio Akpa','Obio Akpa',this)">Obio Akpa</div>
+</div>
+</div>
+</div>
+
+<!-- MAIN - ALL BUSINESSES, ONE PER ROW -->
+<main class="main">
+<div class="section-title">All Businesses <span id="countLabel">0 businesses</span></div>
+<div class="grid" id="grid"><div class="empty">Loading businesses...<br>Please wait</div></div>
+</main>
+
+<footer class="footer">
+<div><b>AKSU  MARKETPLACE</b></div>
+<div>All Right Reserved © 2026<br><b>Built By De Progress Tech</b></div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDI_rK15t5o7jYTRof7-KUaUoSlaXzSYqw",
+  authDomain: "aksu-student-marketplace.firebaseapp.com",
+  projectId: "aksu-student-marketplace",
+  storageBucket: "aksu-student-marketplace.firebasestorage.app",
+  messagingSenderId: "704431466505",
+  appId: "1:704431466505:web:eb5fadbae10326107270d8",
+  measurementId: "G-GQCL7F1GYD"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
     
