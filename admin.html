@@ -3,7 +3,19 @@
 <head>
   <link rel="manifest" href="admin-manifest.json">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="manifest" href="admin-manifest.json">
+<style>
+  html, body {
+    touch-action: pan-y;
+    overscroll-behavior: none;
+    overflow-x: hidden;
+  }
+    * {
+    -webkit-text-size-adjust: 100%;
+    touch-action: pan-y;
+  }
+</style>
 <title>Admin - AKSU STUDENT MARKETPLACE</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
@@ -172,5 +184,9 @@ function renderAdmin(){document.getElementById('statTotal').textContent=allBusin
 function toggleVerified(id,val){db.collection("businesses").doc(id).update({verified:val}).then(loadBusinesses);}
 function deleteBusiness(id){if(confirm("Delete this business?")){db.collection("businesses").doc(id).delete().then(loadBusinesses);}}
 </script>
+  <script>
+  document.addEventListener('gesturestart', e => e.preventDefault());
+  document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
+  </script>
 </body>
 </html>
