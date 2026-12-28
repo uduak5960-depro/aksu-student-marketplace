@@ -3,17 +3,15 @@
 <head>
   <link rel="manifest" href="admin-manifest.json">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="admin-manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <style>
   html, body {
-    touch-action: pan-y;
-    overscroll-behavior: none;
     overflow-x: hidden;
+    max-width: 100%;
   }
     * {
-    -webkit-text-size-adjust: 100%;
-    touch-action: pan-y;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 </style>
 <title>Admin - AKSU STUDENT MARKETPLACE</title>
@@ -180,13 +178,9 @@ msg.textContent="Saved! "+urls.length+" photos uploaded.";msg.style.display='blo
 btn.textContent="Save Business";btn.disabled=false;
 }
 function loadBusinesses(){db.collection("businesses").orderBy("createdAt","desc").get().then(function(snap){allBusinesses=[];snap.forEach(function(d){var b=d.data();b.id=d.id;allBusinesses.push(b);});document.getElementById('permError').style.display='none';renderAdmin();}).catch(function(){document.getElementById('permError').style.display='block';});}
-function renderAdmin(){document.getElementById('statTotal').textContent=allBusinesses.length;document.getElementById('statVerified').textContent=allBusinesses.filter(function(b){return b.verified}).length;document.getElementById('statPending').textContent=allBusinesses.filter(function(b){return !b.verified}).length;var search=document.getElementById('adminSearch').value.toLowerCase();var filtered=allBusinesses.filter(function(b){return(!search||b.name.toLowerCase().includes(search))&&(!filterCampus||b.campus===filterCampus);});var list=document.getElementById('adminList');list.innerHTML='';document.getElementById('adminEmpty').style.display=filtered.length?'none':'block';filtered.forEach(function(b){var firstImg=(b.imageUrls&&b.imageUrls[0])||b.imageUrl||"";var div=document.createElement('div');div.className='biz';div.innerHTML='<div class="biz-img">'+(firstImg?'<img src="'+firstImg+'">':'<div class="initial">'+b.name.charAt(0)+'</div>')+'</div><div class="biz-body"><h3 style="margin:0">'+b.name+'</h3><p class="small">'+b.category+' • '+b.campus+' • '+(b.location||'')+'</p><p class="small">'+(b.description||'')+'</p><p style="font-weight:800">'+b.phone+' '+(b.price?'• '+b.price:'')+'</p><p class="small">'+((b.imageUrls?b.imageUrls.length:0)||(b.imageUrl?1:0))+' photos</p><div style="display:flex;gap:8px;margin-top:10px"><button onclick="toggleVerified(\''+b.id+'\','+!b.verified+')" style="flex:1;padding:10px;border-radius:10px;font-weight:800;background:'+(b.verified?'#F1F5F9':'#DCFCE7')+'">'+(b.verified?'Remove Verified':'Make Verified')+'</button><button onclick="deleteBusiness(\''+b.id+'\')" style="padding:10px 14px;border-radius:10px;font-weight:800;background:#FEE2E2;color:#DC2626">Delete</button></div></div>';list.appendChild(div);});}
+function renderAdmin(){document.getElementById('statTotal').textContent=allBusinesses4document.getElementById('statVerified').textContent=allBusinesses.filter(function(b){return b.verified}).length;document.getElementById('statPending').textContent=allBusinesses.filter(function(b){return !b.verified}).length;var search=document.getElementById('adminSearch').value.toLowerCase();var filtered=allBusinesses.filter(function(b){return(!search||b.name.toLowerCase().includes(search))&&(!filterCampus||b.campus===filterCampus);});var list=document.getElementById('adminList');list.innerHTML='';document.getElementById('adminEmpty').style.display=filtered.length?'none':'block';filtered.forEach(function(b){var firstImg=(b.imageUrls&&b.imageUrls[0])||b.imageUrl||"";var div=document.createElement('div');div.className='biz';div.innerHTML='<div class="biz-img">'+(firstImg?'<img src="'+firstImg+'">':'<div class="initial">'+b.name.charAt(0)+'</div>')+'</div><div class="biz-body"><h3 style="margin:0">'+b.name+'</h3><p class="small">'+b.category+' • '+b.campus+' • '+(b.location||'')+'</p><p class="small">'+(b.description||'')+'</p><p style="font-weight:800">'+b.phone+' '+(b.price?'• '+b.price:'')+'</p><p class="small">'+((b.imageUrls?b.imageUrls.length:0)||(b.imageUrl?1:0))+' photos</p><div style="display:flex;gap:8px;margin-top:10px"><button onclick="toggleVerified(\''+b.id+'\','+!b.verified+')" style="flex:1;padding:10px;border-radius:10px;font-weight:800;background:'+(b.verified?'#F1F5F9':'#DCFCE7')+'">'+(b.verified?'Remove Verified':'Make Verified')+'</button><button onclick="deleteBusiness(\''+b.id+'\')" style="padding:10px 14px;border-radius:10px;font-weight:800;background:#FEE2E2;color:#DC2626">Delete</button></div></div>';list.appendChild(div);});}
 function toggleVerified(id,val){db.collection("businesses").doc(id).update({verified:val}).then(loadBusinesses);}
 function deleteBusiness(id){if(confirm("Delete this business?")){db.collection("businesses").doc(id).delete().then(loadBusinesses);}}
 </script>
-  <script>
-  document.addEventListener('gesturestart', e => e.preventDefault());
-  document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
-  </script>
 </body>
 </html>
