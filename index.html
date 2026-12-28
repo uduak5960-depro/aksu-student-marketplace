@@ -215,4 +215,25 @@ function applyFilter(){
   grid.innerHTML=list.map((b,i)=>{
     const photo=b.photo||b.image||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=80';
     const wa=(b.whatsapp||'').replace(/\D/g,''); const waLink=wa? 'https://wa.me/'+(wa.startsWith('234')?wa:'234'+wa.replace(/^0/,''))+'?text='+encodeURIComponent('Hello, I saw your business '+b.name+' on AKSU STUDENT MARKETPLACE') : 'https://wa.me/2347019676573';
-          
+            const price=b.price? '₦'+Number(b.price).toLocaleString() : '';
+    return `<div class="card">
+      <div class="card-photo-wrap">
+        <img src="${photo}" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=80'">
+        <div class="card-name-overlay">${b.name||'Business'} ${b.verified?'<span class="tick">✓</span>':''}</div>
+        ${b.verified?'<div class="verified-badge">VERIFIED</div>':''}
+        <div class="cat-badge">${b.category||''}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">${b.location||''} • ${b.campus||''}</div>
+        <div class="card-desc">${b.description||''}</div>
+        ${price?`<div class="card-price">${price}</div>`:''}
+        <button class="details-btn" onclick="document.getElementById('d${i}').classList.toggle('show')">View Details ▾</button>
+        <div class="details-box" id="d${i}"><b>${b.name||''}</b><br>${b.description||'No description'}<br>Category: ${b.category||''}<br>Location: ${b.location||''}<br>Campus: ${b.campus||''}<br>${price?'Price: '+price:''}</div>
+        <a class="chat-btn" target="_blank" href="${waLink}"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.2 1.1-1.7 1.1-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6-.3.3c-.1.1-.2.2-.1.4.1.2.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .6-.2 1.1z"/></svg> Chat Now</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+</script>
+</body>
+</html> 
