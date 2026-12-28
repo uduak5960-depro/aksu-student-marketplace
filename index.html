@@ -261,5 +261,28 @@ function applyFilter(){
   }).join('');
 }
 </script>
+  <!-- AKSU MARKET INSTALL POPUP - SMALL -->
+<div id="installPopup" style="display:none;position:fixed;left:12px;right:12px;bottom:16px;z-index:999;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:14px;align-items:center;gap:12px">
+  <img src="icon.png" style="width:48px;height:48px;border-radius:12px;object-fit:cover">
+  <div style="flex:1">
+    <b style="font-size:15px;color:#111">Install AKSU MARKET</b>
+    <p style="font-size:12px;color:#64748B;margin:2px 0 0">Install as app for faster shopping.</p>
+  </div>
+  <button onclick="installApp()" style="background:#ff7a00;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;font-size:13px">Install</button>
+  <span onclick="closeInstall()" style="font-size:22px;color:#94A3B8;cursor:pointer;padding:0 4px">×</span>
+</div>
+
+<script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',(e)=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  setTimeout(()=>{document.getElementById('installPopup').style.display='flex'},3000);
+});
+function installApp(){
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{document.getElementById('installPopup').style.display='none'}) }
+}
+function closeInstall(){document.getElementById('installPopup').style.display='none'}
+</script>
 </body>
 </html> 
