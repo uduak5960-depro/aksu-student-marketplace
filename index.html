@@ -164,4 +164,55 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-    
+   
+// CATEGORIES - 15 UP + 3 DOWN
+const TOP_CATS = ["Lodges","Food","Hairstylist","Barbing","Beauty","Fashion","Gadgets","Provisions","Print Shop","Laundry","Transport","Bakery","Services","Church","Tuition","Data","Gas","Gym","Health","Photography","Banking","Car Wash","Furniture"];
+const BOTTOM_CATS = [];
+let allBiz = [];
+let activeCat = "";
+let campusValue = "";
+function toggleCampus(e){ e.stopPropagation(); document.getElementById('campusList').classList.toggle('show'); }
+function pickCampus(val,label,el){
+  campusValue = val;
+  document.getElementById('campusLabel').textContent = label;
+  document.querySelectorAll('#campusList div').forEach(d=>d.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('campusList').classList.remove('show');
+  applyFilter();
+}
+document.addEventListener('click', function(){ var l=document.getElementById('campusList'); if(l) l.classList.remove('show'); });
+function renderCats(){
+  document.getElementById('catGrid').innerHTML = '<div class="cat all '+(activeCat===""?'active':'')+'" onclick="setCat(\'\')">All</div>' + TOP_CATS.map(c=>'<div class="cat '+(activeCat===c?'active':'')+'" onclick="setCat(\''+c+'\')">'+c+'</div>').join('');
+  document.getElementById('catBottom').innerHTML = BOTTOM_CATS.map(c=>'<div class="cat '+(activeCat==c?'active':'')+'" onclick="setCat(\''+c+'\')">'+c+'</div>').join('');
+}
+function setCat(c){ activeCat=c; renderCats(); applyFilter(); }
+renderCats();
+
+// HERO - 10 IMAGES, CHANGE EVERY 4 SECONDS
+let hi=0; const imgs=document.querySelectorAll('#hero img'); const dots=document.querySelectorAll('#heroDots i');
+setInterval(()=>{ imgs[hi].classList.remove('active'); dots[hi].classList.remove('on'); hi=(hi+1)%imgs.length; imgs[hi].classList.add('active'); dots[hi].classList.add('on'); },4000);
+
+// LOAD FROM FIREBASE - VERIFIED FIRST
+db.collection('businesses').onSnapshot(snap=>{
+  allBiz=[]; snap.forEach(d=>{ allBiz.push({id:d.id, ...d.data()}); });
+  // Verified always comes up first, then others
+  allBiz.sort((a,b)=>{ const av=a.verified?1:0; const bv=b.verified?1:0; return bv-av; });
+  applyFilter();
+}, err=>{ document.getElementById('grid').innerHTML='<div class="empty">Could not load. Check Firebase Rules.<br>Make businesses collection public for read.</div>'; });
+
+function applyFilter(){
+  const q=(document.getElementById('searchInput').value||'').toLowerCase();
+  const camp=campusValue;
+  let list=allBiz.filter(b=>{
+    if(activeCat && (b.category||'')!==activeCat) return false;
+    if(camp && (b.campus||'')!==camp) return false;
+    if(q && !((b.name||'').toLowerCase().includes(q) || (b.description||'').toLowerCase().includes(q) || (b.category||'').toLowerCase().includes(q) || (b.location||'').toLowerCase().includes(q))) return false;
+    return true;
+  });
+  document.getElementById('countLabel').textContent=list.length+' businesses';
+  const grid=document.getElementById('grid');
+  if(!list.length){ grid.innerHTML='<div class="empty">No business found for this search.<br>Try All or another category.</div>'; return; }
+  grid.innerHTML=list.map((b,i)=>{
+    const photo=b.photo||b.image||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=80';
+    const wa=(b.whatsapp||'').replace(/\D/g,''); const waLink=wa? 'https://wa.me/'+(wa.startsWith('234')?wa:'234'+wa.replace(/^0/,''))+'?text='+encodeURIComponent('Hello, I saw your business '+b.name+' on AKSU STUDENT MARKETPLACE') : 'https://wa.me/2347019676573';
+          
