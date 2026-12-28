@@ -1,7 +1,9 @@
 {
+  "id": "aksu-market-admin-v1",
   "name": "Market Admin",
   "short_name": "Market Admin",
-  "start_url": "admin.html",
+  "start_url": "admin.html?source=pwa-admin",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ff6a00",
