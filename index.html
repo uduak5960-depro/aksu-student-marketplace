@@ -275,6 +275,26 @@ function applyFilter(){
     </div>`;
   }).join('');
 }
+  function sendOrder(bizId, bizName, i){
+  var name=document.getElementById('on'+i).value.trim();
+  var phone=document.getElementById('op'+i).value.trim();
+  var detail=document.getElementById('od'+i).value.trim();
+  if(!name||!phone||!detail){ alert('Fill name, phone and order'); return; }
+  db.collection('orders').add({
+    businessId: bizId,
+    businessName: bizName,
+    customerName: name,
+    customerPhone: phone,
+    orderDetail: detail,
+    status: 'New',
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(()=>{
+    document.getElementById('ok'+i).style.display='block';
+    document.getElementById('on'+i).value='';
+    document.getElementById('op'+i).value='';
+    document.getElementById('od'+i).value='';
+  });
+  }
 </script>
   <!-- AKSU MARKET INSTALL POPUP - SMALL -->
 <div id="installPopup" style="display:none;position:fixed;left:12px;right:12px;bottom:16px;z-index:999;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:14px;align-items:center;gap:12px">
