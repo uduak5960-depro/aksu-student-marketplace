@@ -279,7 +279,7 @@ function applyFilter(){
   var name=document.getElementById('on'+i).value.trim();
   var phone=document.getElementById('op'+i).value.trim();
   var detail=document.getElementById('od'+i).value.trim();
-  if(!name||!phone||!detail){ alert('Fill name, phone and order'); return; }
+  if(!name||!phone||!detail){ showToast('Fill name, phone and order'); return; }
   db.collection('orders').add({
     businessId: bizId,
     businessName: bizName,
