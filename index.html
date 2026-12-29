@@ -319,5 +319,13 @@ function installApp(){
 }
 function closeInstall(){document.getElementById('installPopup').style.display='none'}
 </script>
+  <div id="toast" style="display:none;position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;z-index:9999;max-width:320px;text-align:center"></div>
+<script>
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg; t.style.display='block';
+  setTimeout(function(){ t.style.display='none'; },2500);
+}
+</script>
 </body>
 </html> 
