@@ -268,30 +268,7 @@ function applyFilter(){
     </div>`;
   }).join('');
 }
- function sendOrder(bizId, bizName, bizPhone, i){
-  var name=document.getElementById('on'+i).value.trim();
-  var phone=document.getElementById('op'+i).value.trim();
-  var detail=document.getElementById('od'+i).value.trim();
-  if(!name||!phone||!detail){ showToast('Fill name, phone and order'); return; }
-  db.collection('orders').add({
-    businessId: bizId,
-    businessName: bizName,
-    customerName: name,
-    customerPhone: phone,
-    orderDetail: detail,
-    status: 'New',
-    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  }).then(()=>{
-    document.getElementById('ok'+i).style.display='block';
-    var sellerPhone=(bizPhone||'').replace(/\D/g,'');
-    if(sellerPhone.charAt(0)==='0'){ sellerPhone='234'+sellerPhone.slice(1); }
-    var msg='New Order from '+bizName+'\nName: '+name+'\nPhone: '+phone+'\nOrder: '+detail;
-    if(sellerPhone){ window.open('https://wa.me/'+sellerPhone+'?text='+encodeURIComponent(msg),'_blank'); }
-    document.getElementById('on'+i).value='';
-    document.getElementById('op'+i).value='';
-    document.getElementById('od'+i).value='';
-  }).catch(e=>{ showToast('Order failed: '+e.message); });
- } 
+ 
 </script>
   <!-- AKSU MARKET INSTALL POPUP - SMALL -->
 <div id="installPopup" style="display:none;position:fixed;left:12px;right:12px;bottom:16px;z-index:999;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:14px;align-items:center;gap:12px">
