@@ -295,7 +295,7 @@ function applyFilter(){
 var sellerPhone=(biz.phone||'').replace(/\D/g,'');
 if(sellerPhone.charAt(0)==='0'){ sellerPhone='234'+sellerPhone.slice(1); }
 var msg='New Order from '+bizName+'\nName: '+name+'\nPhone: '+phone+'\nOrder: '+detail;
-window.open('https://wa.me/'+sellerPhone+'?text='+encodeURIComponent(msg),'_blank');
+if(waWin){ waWin.location='https://wa.me/'+sellerPhone+'?text='+encodeURIComponent(msg); }
     document.getElementById('on'+i).value='';
     document.getElementById('op'+i).value='';
     document.getElementById('od'+i).value='';
