@@ -268,7 +268,7 @@ function applyFilter(){
 <label>YOUR NAME</label><input id="on${i}" placeholder="Your name">
 <label>YOUR PHONE</label><input id="op${i}" placeholder="070...">
 <label>WHAT YOU WANT TO ORDER</label><textarea id="od${i}" rows="2" placeholder="e.g. 2 plates of rice, delivery to..."></textarea>
-<button class="order-send" onclick="sendOrder('${b.id}','${b.name}',${i})">Send Order</button>
+<button class="order-send" onclick="sendOrder('${b.id}','${b.name}','${b.phone||''}',${i})">Send Order</button>
 <div class="order-ok" id="ok${i}">Order sent.</div>
 </div>
       </div>
