@@ -268,19 +268,21 @@ function applyFilter(){
     </div>`;
   }).join('');
 }
- function trackChat(bizId, bizName, bizPhone){
+ function trackChat(bizId){
+  var b = allBiz.find(x=>x.id===bizId);
+  if(!b){ return; }
   db.collection('orders').add({
     businessId: bizId,
-    businessName: bizName,
+    businessName: b.name,
     customerName: 'WhatsApp Chat',
     status: 'New',
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
   });
-  var p=(bizPhone||'').replace(/\D/g,'');
+  var p=(b.phone||'').replace(/\D/g,'');
   if(p.charAt(0)==='0'){ p='234'+p.slice(1); }
-  var msg='Hello, I saw your business '+bizName+' on AKSU STUDENT MARKETPLACE';
+  var msg='Hello, I saw your business '+b.name+' on AKSU STUDENT MARKETPLACE';
   window.open('https://wa.me/'+p+'?text='+encodeURIComponent(msg),'_blank');
- }
+    }
 </script>
   <!-- AKSU MARKET INSTALL POPUP - SMALL -->
 <div id="installPopup" style="display:none;position:fixed;left:12px;right:12px;bottom:16px;z-index:999;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:14px;align-items:center;gap:12px">
