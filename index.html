@@ -307,6 +307,8 @@ if(!customer){
     status: 'New',
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
   }).then(()=>{
+    document.getElementById('nm'+i).value='';
+document.getElementById('nb'+i).style.display='none';
     var p=(phone||'').replace(/\D/g,'');
     if(p.charAt(0)==='0'){ p='234'+p.slice(1); }
     var msg='Hello, my name is '+customer+', I saw your business '+name+' on AKSU STUDENT MARKETPLACE. I would like to get more details about your products/services and pricing. Thank you.';
