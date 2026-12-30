@@ -262,7 +262,7 @@ function applyFilter(){
         ${price?`<div class="card-price">${price}</div>`:''}
         <button class="details-btn" onclick="document.getElementById('d${i}').classList.toggle('show')">View Details ▾</button>
         <div class="details-box" id="d${i}"><b>${b.name||''}</b><br>${b.description||'No description'}<br>Category: ${b.category||''}<br>Location: ${b.location||''}<br>Campus: ${b.campus||''}<br>${price?'Price: '+price:''}</div>
-        <a class="chat-btn" href="#" onclick="trackChat('${b.id}','${b.name}','${b.phone||''}');return false;">Chat Now</a>
+        <a class="chat-btn" href="#" onclick="trackChat('${b.id}');return false;">Chat Now</a>
         </div>
       </div>
     </div>`;
