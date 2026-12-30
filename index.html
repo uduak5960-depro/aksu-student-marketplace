@@ -292,7 +292,7 @@ function applyFilter(){
   }).then(()=>{
     document.getElementById('ok'+i).style.display='block';
     var biz = businesses[i] || {};
-var sellerPhone=(biz.phone||'').replace(/\D/g,'');
+var sellerPhone=(biz.phone||biz.whatsapp||biz.sellerPhone||biz.contact||'').replace(/\D/g,'');
 if(sellerPhone.charAt(0)==='0'){ sellerPhone='234'+sellerPhone.slice(1); }
 var msg='New Order from '+bizName+'\nName: '+name+'\nPhone: '+phone+'\nOrder: '+detail;
 if(waWin){ waWin.location='https://wa.me/'+sellerPhone+'?text='+encodeURIComponent(msg); }
