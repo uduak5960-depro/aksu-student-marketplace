@@ -291,7 +291,14 @@ function applyFilter(){
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
   }).then(()=>{
     document.getElementById('ok'+i).style.display='block';
-    
+    try{
+var chatLinks=document.querySelectorAll('.chat-btn');
+var waHref=chatLinks[i] ? chatLinks[i].getAttribute('href') : '';
+var sellerPhone=(waHref.split('wa.me/')[1]||'').split('?')[0].replace(/\D/g,'');
+if(sellerPhone.charAt(0)==='0'){ sellerPhone='234'+sellerPhone.slice(1); }
+var msg='New Order from '+bizName+'\nName: '+name+'\nPhone: '+phone+'\nOrder: '+detail;
+if(sellerPhone){ window.open('https://wa.me/'+sellerPhone+'?text='+encodeURIComponent(msg),'_blank'); }
+}catch(e){}
     document.getElementById('on'+i).value='';
     document.getElementById('op'+i).value='';
     document.getElementById('od'+i).value='';
