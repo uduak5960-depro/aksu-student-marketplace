@@ -290,7 +290,14 @@ function sendChat(bizId,i){
   var name = b ? b.name : bizId;
   var phone = b ? (b.phone||'') : '';
   var customer = document.getElementById('nm'+i).value.trim();
-  if(!customer){ alert('Please enter your name'); return; }
+if(!customer){
+  var e=document.getElementById('ne'+i);
+  var inp=document.getElementById('nm'+i);
+  e.style.display='block';
+  inp.classList.add('err');
+  setTimeout(()=>{ e.style.display='none'; inp.classList.remove('err'); },2500);
+  return;
+}
   db.collection('orders').add({
     businessId: bizId,
     businessName: name,
