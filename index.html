@@ -271,6 +271,7 @@ function applyFilter(){
         <div class="details-box" id="d${i}"><b>${b.name||''}</b><br>${b.description||'No description'}<br>Category: ${b.category||''}<br>Location: ${b.location||''}<br>Campus: ${b.campus||''}<br>${price?'Price: '+price:''}</div>
         <button class="chat-btn" onclick="showNameBox(${i})">Chat Now</button>
 <div class="name-box" id="nb${i}">
+  <div class="name-error" id="ne${i}">Please enter your name</div>
   <small>Enter your name to chat with ${b.name||'this vendor'}</small>
   <input id="nm${i}" placeholder="Your name e.g. Uduak">
   <button onclick="sendChat('${b.id}',${i})">Continue to WhatsApp →</button>
