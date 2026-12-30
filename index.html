@@ -272,10 +272,12 @@ function applyFilter(){
   var b = allBiz.find(x=>x.id===bizId);
   var name = b ? b.name : bizId;
   var phone = b ? (b.phone||bizPhone||'') : (bizPhone||'');
+  var customer = prompt('Enter your name to chat with '+name);
+  if(!customer){ return; }
   db.collection('orders').add({
     businessId: bizId,
     businessName: name,
-    customerName: 'WhatsApp Chat',
+    customerName: customer,
     customerPhone: '',
     orderDetail: 'WhatsApp Chat',
     status: 'New',
@@ -283,7 +285,7 @@ function applyFilter(){
   }).then(()=>{
     var p=(phone||'').replace(/\D/g,'');
     if(p.charAt(0)==='0'){ p='234'+p.slice(1); }
-    var msg='Hello, I saw your business '+name+' on AKSU STUDENT MARKETPLACE';
+    var msg='Hello, my name is '+customer+', I saw your business '+name+' on AKSU STUDENT MARKETPLACE. I would like to get more details about your products/services and pricing. Thank you.';
     window.open('https://wa.me/'+p+'?text='+encodeURIComponent(msg),'_blank');
   }).catch(e=>{ alert('Order failed: '+e.message); });
  }
