@@ -8,6 +8,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AKSU STUDENT MARKETPLACE - Ikot Akpaden • Obio Akpa</title>
 <style>
+  .name-box{display:none;background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;margin-top:8px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.name-box input{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:14px;box-sizing:border-box}
+.name-box button{width:100%;margin-top:8px;padding:10px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:700}
+.name-box small{color:#666;font-size:12px}
 *{box-sizing:border-box}
   html, body{
   overflow-x: hidden;
@@ -262,18 +266,27 @@ function applyFilter(){
         ${price?`<div class="card-price">${price}</div>`:''}
         <button class="details-btn" onclick="document.getElementById('d${i}').classList.toggle('show')">View Details ▾</button>
         <div class="details-box" id="d${i}"><b>${b.name||''}</b><br>${b.description||'No description'}<br>Category: ${b.category||''}<br>Location: ${b.location||''}<br>Campus: ${b.campus||''}<br>${price?'Price: '+price:''}</div>
-        <a class="chat-btn" href="#" onclick="trackChat('${b.id}','${b.phone||''}');return false;">Chat Now</a>
+        <button class="chat-btn" onclick="showNameBox(${i})">Chat Now</button>
+<div class="name-box" id="nb${i}">
+  <small>Enter your name to chat with ${b.name||'this vendor'}</small>
+  <input id="nm${i}" placeholder="Your name e.g. Uduak">
+  <button onclick="sendChat('${b.id}',${i})">Continue to WhatsApp →</button>
+</div>
         </div>
       </div>
     </div>`;
   }).join('');
 }
- function trackChat(bizId, bizPhone){
+ function showNameBox(i){
+  var box=document.getElementById('nb'+i);
+  box.style.display = box.style.display==='block' ? 'none' : 'block';
+}
+function sendChat(bizId,i){
   var b = allBiz.find(x=>x.id===bizId);
   var name = b ? b.name : bizId;
-  var phone = b ? (b.phone||bizPhone||'') : (bizPhone||'');
-  var customer = prompt('Enter your name to chat with '+name);
-  if(!customer){ return; }
+  var phone = b ? (b.phone||'') : '';
+  var customer = document.getElementById('nm'+i).value.trim();
+  if(!customer){ alert('Please enter your name'); return; }
   db.collection('orders').add({
     businessId: bizId,
     businessName: name,
@@ -287,8 +300,8 @@ function applyFilter(){
     if(p.charAt(0)==='0'){ p='234'+p.slice(1); }
     var msg='Hello, my name is '+customer+', I saw your business '+name+' on AKSU STUDENT MARKETPLACE. I would like to get more details about your products/services and pricing. Thank you.';
     window.open('https://wa.me/'+p+'?text='+encodeURIComponent(msg),'_blank');
-  }).catch(e=>{ alert('Order failed: '+e.message); });
- }
+  });
+}
 </script>
   <!-- AKSU MARKET INSTALL POPUP - SMALL -->
 <div id="installPopup" style="display:none;position:fixed;left:12px;right:12px;bottom:16px;z-index:999;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:14px;align-items:center;gap:12px">
