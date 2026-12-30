@@ -254,7 +254,7 @@ function applyFilter(){
   if(!list.length){ grid.innerHTML='<div class="empty">No business found for this search.<br>Try All or another category.</div>'; return; }
   grid.innerHTML=list.map((b,i)=>{
     const photo=b.photo||b.image||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=80';
-    const wa=(b.phone||'').replace(/\D/g,''); const waLink=wa? 'https://wa.me/'+(wa.startsWith('234')?wa:'234'+wa.replace(/^0/,''))+'?text='+encodeURIComponent('Hello, I saw your business '+b.name+' on AKSU STUDENT MARKETPLACE') : 'https://wa.me/2347019676573';
+    const wa=(b.phone||'').replace(/\D/g,''); const waLink=wa? 'https://wa.me/'+(wa.startsWith('234')?wa:'234'+wa.replace(/^0/,''))+'?text='+encodeURIComponent('Hello, I saw your business '+b.name+' on AKSU STUDENT MARKETPLACE') : 'https://wa.me/2348105103024';
             const price=b.price? '₦'+Number(b.price).toLocaleString() : '';
     return `<div class="card">
       <div class="card-photo-wrap">
