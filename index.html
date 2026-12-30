@@ -280,6 +280,7 @@ function applyFilter(){
   var phone=document.getElementById('op'+i).value.trim();
   var detail=document.getElementById('od'+i).value.trim();
   if(!name||!phone||!detail){ showToast('Fill name, phone and order'); return; }
+  var waWin = window.open('','_blank');
   db.collection('orders').add({
     businessId: bizId,
     businessName: bizName,
